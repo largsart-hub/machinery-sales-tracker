@@ -264,29 +264,29 @@
     </div>
 
     <!-- Modal: View Details + Order Chat -->
-    <div id="viewModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-2 sm:p-4 hidden">
-        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[92dvh] max-h-[92dvh]">
+    <div id="viewModal" class="fixed inset-0 bg-slate-900/75 z-50 items-center justify-center p-2 sm:p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[90dvh] max-h-[90dvh] mx-auto">
             <div class="bg-slate-900 text-white px-5 py-3.5 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-base sm:text-lg flex items-center space-x-2"><i class="fa-solid fa-eye text-amber-500"></i><span>รายละเอียดออร์เดอร์ & แชตงาน</span></h3>
                 <button type="button" onclick="closeViewModal()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
-            <!-- ส่วนรายละเอียดออร์เดอร์ (เลื่อนแยกอิสระจากกล่องแชต) -->
-            <div id="viewModalContent" class="p-4 sm:p-5 overflow-y-auto space-y-4 max-h-[44dvh] shrink-0 border-b-2 border-slate-200 text-sm bg-white" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;"></div>
+            <!-- ส่วนรายละเอียดออร์เดอร์ -->
+            <div id="viewModalContent" class="p-4 sm:p-5 overflow-y-auto space-y-4 h-[42dvh] shrink-0 border-b-2 border-slate-200 text-sm bg-white" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;"></div>
 
-            <!-- ส่วนกล่องแชตออร์เดอร์ (ขยายเต็มพื้นที่ที่เหลือ และรูดในกล่องแชตได้ทันที) -->
-            <div id="orderChatSection" class="flex-grow min-h-0 flex flex-col bg-[#e5edf5]">
+            <!-- ส่วนกล่องแชตออร์เดอร์ -->
+            <div id="orderChatSection" class="flex-1 min-h-0 flex flex-col bg-[#e5edf5]">
                 <div class="bg-slate-800 text-white px-4 py-2 flex items-center justify-between shrink-0">
                     <span class="text-xs font-bold flex items-center space-x-1.5">
                         <i class="fa-solid fa-comments text-amber-400"></i>
-                        <span>แชตคุยงานออร์เดอร์นี้ (รูดอ่านในกล่องนี้ได้เลย)</span>
+                        <span>แชตคุยงานออร์เดอร์นี้</span>
                     </span>
                     <button type="button" onclick="refreshChatsOnly(true)" class="text-slate-300 hover:text-white text-xs px-2 py-0.5 rounded bg-slate-700" title="อัปเดตแชต">
                         <i class="fa-solid fa-rotate-right"></i>
                     </button>
                 </div>
 
-                <div id="orderChatMessagesContainer" class="chat-scroll-area flex-grow min-h-[120px] p-3 space-y-2.5 bg-[#e5edf5]"></div>
+                <div id="orderChatMessagesContainer" class="chat-scroll-area flex-1 min-h-0 p-3 space-y-2.5 bg-[#e5edf5]"></div>
 
                 <div class="px-3 py-1.5 bg-slate-50 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
                     <button type="button" onclick="fillQuickChat('orderChatInput', 'เช็กสต็อกอะไหล่ให้หน่อยครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full transition">เช็กสต็อก</button>
@@ -1690,6 +1690,21 @@
             });
         }
 
+        function openViewModalBox() {
+            const modal = document.getElementById('viewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeViewModal() {
+            const modal = document.getElementById('viewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (document.getElementById('teamChatModal').classList.contains('hidden')) {
+                stopChatPolling();
+            }
+        }
+
         function viewOrderDetails(id) {
             currentViewOrderId = id;
             const order = ordersData.find(o => o.id === id);
@@ -1768,16 +1783,9 @@
                 </div>
             `;
 
-            document.getElementById('viewModal').classList.remove('hidden');
+            openViewModalBox();
             renderChatMessages(order.id, 'orderChatMessagesContainer');
             startChatPolling();
-        }
-
-        function closeViewModal() {
-            document.getElementById('viewModal').classList.add('hidden');
-            if (document.getElementById('teamChatModal').classList.contains('hidden')) {
-                stopChatPolling();
-            }
         }
 
         function editOrderFromView() {
