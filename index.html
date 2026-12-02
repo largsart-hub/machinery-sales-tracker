@@ -11,6 +11,21 @@
         tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
     </script>
     <style> body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; } </style>
+    <style>
+        html, body {
+            height: 100dvh;
+            overflow-x: hidden;
+        }
+        .chat-modal-sheet {
+            height: var(--vvh, 84dvh);
+            max-height: var(--vvh, 680px);
+            transform: translateY(var(--vvt, 0px));
+            transition: transform 0.08s ease-out;
+        }
+        #teamChatInput, #orderChatInput {
+            font-size: 16px;
+        }
+    </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body class="bg-slate-900 text-slate-800 min-h-screen flex flex-col">
@@ -457,7 +472,45 @@
         let isFetching = false;
         let autoRefreshTimer = null;
         let chatPollTimer = null;
+function syncViewportForChat() {
+            const vv = window.visualViewport;
+            const root = document.documentElement;
+            if (!vv) {
+                root.style.setProperty('--vvh', '84dvh');
+                root.style.setProperty('--vvt', '0px');
+                return;
+            }
+            const isChatOpen = !document.getElementById('teamChatModal')?.classList.contains('hidden');
+            const keyboardOpen = vv.height < window.innerHeight - 120;
 
+            if (isChatOpen && keyboardOpen) {
+                const availHeight = Math.max(260, Math.round(vv.height - 16));
+                const offsetY = Math.round((vv.offsetTop + vv.height / 2) - (window.innerHeight / 2));
+                root.style.setProperty('--vvh', availHeight + 'px');
+                root.style.setProperty('--vvt', offsetY + 'px');
+
+                const chatBox = document.getElementById('teamChatMessagesContainer');
+                if (chatBox) {
+                    setTimeout(() => { chatBox.scrollTop = chatBox.scrollHeight; }, 60);
+                }
+            } else {
+                root.style.setProperty('--vvh', '84dvh');
+                root.style.setProperty('--vvt', '0px');
+            }
+        }
+
+        function fillQuickChat(inputId, text) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            el.value = text;
+            el.focus();
+        }
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', syncViewportForChat);
+            window.visualViewport.addEventListener('scroll', syncViewportForChat);
+        }
+        window.addEventListener('resize', syncViewportForChat);
         window.onload = function() {
             checkLoginSession();
         };
