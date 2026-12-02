@@ -10,8 +10,11 @@
     <script>
         tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
     </script>
-    <style> body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; } </style>
     <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
         html, body {
             height: 100dvh;
             overflow-x: hidden;
@@ -24,6 +27,13 @@
         }
         #teamChatInput, #orderChatInput {
             font-size: 16px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -202,15 +212,15 @@
     </div>
 
     <!-- Modal: Team General Chat -->
-    <div id="teamChatModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[82vh] max-h-[680px]">
-            <div class="bg-slate-900 text-white px-5 py-4 flex justify-between items-center">
+    <div id="teamChatModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-2 sm:p-4 hidden">
+        <div class="chat-modal-sheet bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-slate-900 text-white px-4 py-3 flex justify-between items-center shrink-0">
                 <div class="flex items-center space-x-2.5">
                     <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
                         <i class="fa-solid fa-comments"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-base leading-tight">ห้องแชตกลางทีมงาน</h3>
+                        <h3 class="font-bold text-sm sm:text-base leading-tight">ห้องแชตกลางทีมงาน</h3>
                         <p class="text-[11px] text-slate-400">สื่อสารภายในระหว่างเซลล์และฝ่ายจัดซื้อ/คลัง</p>
                     </div>
                 </div>
@@ -224,11 +234,23 @@
                 </div>
             </div>
 
-            <div id="teamChatMessagesContainer" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-100/80 text-sm"></div>
+            <div id="teamChatMessagesContainer" class="flex-grow p-3.5 overflow-y-auto overscroll-contain space-y-3 bg-[#e5edf5] text-sm"></div>
 
-            <form onsubmit="sendChatMessage(event, 'GENERAL')" class="p-3 bg-white border-t border-slate-200 flex items-center space-x-2">
-                <input type="text" id="teamChatInput" placeholder="พิมพ์ข้อความคุยกับทีมงาน..." autocomplete="off" class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <button type="submit" id="teamChatSendBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-sm flex items-center space-x-1.5">
+            <!-- แถบปุ่มลัดพิมพ์เร็ว -->
+            <div class="px-3 py-1.5 bg-slate-50 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                <button type="button" onclick="fillQuickChat('teamChatInput', 'เช็กสต็อกอะไหล่ให้หน่อยครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full transition">เช็กสต็อกให้หน่อย</button>
+                <button type="button" onclick="fillQuickChat('teamChatInput', 'มีของพร้อมส่งครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full transition">มีของพร้อมส่ง</button>
+                <button type="button" onclick="fillQuickChat('teamChatInput', 'ทำใบเสนอราคา QT เรียบร้อยแล้วครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full transition">ทำ QT แล้ว</button>
+                <button type="button" onclick="fillQuickChat('teamChatInput', 'ออกใบสั่งขาย SO เรียบร้อยแล้วครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full transition">ออก SO แล้ว</button>
+            </div>
+
+            <form onsubmit="sendChatMessage(event, 'GENERAL')" class="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex items-center space-x-2 shrink-0">
+                <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 w-10 h-10 rounded-xl flex items-center justify-center transition shrink-0" title="ส่งรูปภาพในแชต">
+                    <i class="fa-solid fa-image text-base text-slate-600"></i>
+                    <input type="file" id="teamChatImageInput" accept="image/*" class="hidden" onchange="handleChatImageUpload(event, 'GENERAL')">
+                </label>
+                <input type="text" id="teamChatInput" onfocus="handleChatInputFocus('teamChatMessagesContainer')" placeholder="พิมพ์ข้อความคุยกับทีมงาน..." autocomplete="off" class="flex-grow min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button type="submit" id="teamChatSendBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-sm flex items-center space-x-1.5 shrink-0">
                     <span>ส่ง</span>
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
@@ -237,14 +259,14 @@
     </div>
 
     <!-- Modal: View Details + Order Chat -->
-    <div id="viewModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
-                <h3 class="font-bold text-lg flex items-center space-x-2"><i class="fa-solid fa-eye text-amber-500"></i><span>รายละเอียดออร์เดอร์ & แชตงาน</span></h3>
+    <div id="viewModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-2 sm:p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
+            <div class="bg-slate-900 text-white px-5 py-3.5 flex justify-between items-center shrink-0">
+                <h3 class="font-bold text-base sm:text-lg flex items-center space-x-2"><i class="fa-solid fa-eye text-amber-500"></i><span>รายละเอียดออร์เดอร์ & แชตงาน</span></h3>
                 <button type="button" onclick="closeViewModal()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <div id="viewModalContent" class="p-6 overflow-y-auto space-y-6 flex-grow text-sm"></div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
+            <div id="viewModalContent" class="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 flex-grow text-sm"></div>
+            <div class="bg-slate-50 px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="copyLineTextSummary()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs transition flex items-center shadow-sm" title="ก๊อปปี้ข้อความพร้อมส่ง LINE">
                         <i class="fa-solid fa-copy mr-1.5"></i>คัดลอกข้อความส่ง LINE
@@ -448,9 +470,9 @@
     </div>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE8ADw_uN_c7HBIFBUaJI13KCPQ6dZeXLTWCJ1s1B4vGMfBq0128BIToLr-zBxPWIXcg/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMTxXy8pKamxLlJ3fXQ6EzIwOGiXcZ0MZZFdsKgPyX_PBG8J1-Oo62VRsnQYTnteSjnA/exec";
         const AUTO_REFRESH_INTERVAL = 10 * 60 * 1000;
-        const CHAT_POLL_INTERVAL = 15 * 1000; // รีเฟรชแชตอัตโนมัติทุก 15 วินาทีเมื่อเปิดหน้าต่างแชต
+        const CHAT_POLL_INTERVAL = 12 * 1000;
 
         let ordersData = [];
         let globalCustomers = [];
@@ -472,7 +494,8 @@
         let isFetching = false;
         let autoRefreshTimer = null;
         let chatPollTimer = null;
-function syncViewportForChat() {
+
+        function syncViewportForChat() {
             const vv = window.visualViewport;
             const root = document.documentElement;
             if (!vv) {
@@ -480,11 +503,11 @@ function syncViewportForChat() {
                 root.style.setProperty('--vvt', '0px');
                 return;
             }
-            const isChatOpen = !document.getElementById('teamChatModal')?.classList.contains('hidden');
-            const keyboardOpen = vv.height < window.innerHeight - 120;
+            const isTeamChatOpen = !document.getElementById('teamChatModal')?.classList.contains('hidden');
+            const keyboardOpen = vv.height < window.innerHeight - 110;
 
-            if (isChatOpen && keyboardOpen) {
-                const availHeight = Math.max(260, Math.round(vv.height - 16));
+            if (isTeamChatOpen && keyboardOpen) {
+                const availHeight = Math.max(250, Math.round(vv.height - 14));
                 const offsetY = Math.round((vv.offsetTop + vv.height / 2) - (window.innerHeight / 2));
                 root.style.setProperty('--vvh', availHeight + 'px');
                 root.style.setProperty('--vvt', offsetY + 'px');
@@ -496,6 +519,19 @@ function syncViewportForChat() {
             } else {
                 root.style.setProperty('--vvh', '84dvh');
                 root.style.setProperty('--vvt', '0px');
+            }
+        }
+
+        function handleChatInputFocus(containerId) {
+            syncViewportForChat();
+            const container = document.getElementById(containerId);
+            if (container) {
+                setTimeout(() => {
+                    container.scrollTop = container.scrollHeight;
+                    if (containerId === 'orderChatMessagesContainer') {
+                        document.getElementById('orderChatInput')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }, 220);
             }
         }
 
@@ -511,6 +547,7 @@ function syncViewportForChat() {
             window.visualViewport.addEventListener('scroll', syncViewportForChat);
         }
         window.addEventListener('resize', syncViewportForChat);
+
         window.onload = function() {
             checkLoginSession();
         };
@@ -748,27 +785,28 @@ function syncViewportForChat() {
 
         function openTeamChatModal() {
             document.getElementById('teamChatModal').classList.remove('hidden');
+            syncViewportForChat();
             const generalMsgs = globalChats.filter(c => c.orderId === 'GENERAL');
             localStorage.setItem('machinery_seen_general_chat_count', String(generalMsgs.length));
             updateTeamChatBadge();
             renderChatMessages('GENERAL', 'teamChatMessagesContainer');
             startChatPolling();
-            setTimeout(() => document.getElementById('teamChatInput')?.focus(), 100);
         }
 
         function closeTeamChatModal() {
             document.getElementById('teamChatModal').classList.add('hidden');
+            syncViewportForChat();
             if (document.getElementById('viewModal').classList.contains('hidden')) {
                 stopChatPolling();
             }
         }
 
         function escapeHtml(str) {
-    return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>');
-}
+            return String(str || '')
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>');
+        }
 
         function renderChatMessages(targetOrderId, containerId) {
             const container = document.getElementById(containerId);
@@ -783,9 +821,9 @@ function syncViewportForChat() {
             if (msgs.length === 0) {
                 container.innerHTML = `
                     <div class="h-full flex flex-col items-center justify-center text-slate-400 py-8 text-center">
-                        <i class="fa-regular fa-comment-dots text-3xl mb-2 text-slate-300"></i>
-                        <p class="text-xs font-medium">ยังไม่มีข้อความสนทนา</p>
-                        <p class="text-[11px] mt-0.5">พิมพ์ข้อความด้านล่างเพื่อเริ่มคุยกับทีมงาน</p>
+                        <i class="fa-regular fa-comment-dots text-3xl mb-2 text-slate-400"></i>
+                        <p class="text-xs font-medium text-slate-600">ยังไม่มีข้อความสนทนา</p>
+                        <p class="text-[11px] mt-0.5 text-slate-500">พิมพ์ข้อความหรือส่งรูปด้านล่างเพื่อเริ่มคุยกับทีมงาน</p>
                     </div>
                 `;
                 return;
@@ -794,24 +832,32 @@ function syncViewportForChat() {
             container.innerHTML = msgs.map(m => {
                 const isMe = currentUser && (m.senderId === currentUser.userId || m.senderName === currentUser.name);
                 const roleTag = m.senderRole ? `<span class="text-[10px] opacity-75">(${escapeHtml(m.senderRole)})</span>` : '';
+                const imgBlock = m.imageUrl ? `
+                    <div class="mt-1.5 mb-0.5">
+                        <img src="${m.imageUrl}" onclick="openImageModal('${m.imageUrl}')" loading="lazy" class="max-w-[200px] sm:max-w-[240px] max-h-48 rounded-xl object-cover cursor-pointer border border-black/10 shadow-sm hover:opacity-90 transition">
+                    </div>
+                ` : '';
+                const textBlock = m.message ? `<div class="whitespace-pre-wrap">${escapeHtml(m.message)}</div>` : '';
 
                 if (isMe) {
                     return `
                         <div class="flex flex-col items-end">
-                            <div class="text-[10px] text-slate-400 mb-0.5 px-1">คุณ • ${escapeHtml(m.timestamp)}</div>
-                            <div class="bg-slate-900 text-white px-3.5 py-2 rounded-2xl rounded-tr-sm max-w-[82%] shadow-sm text-xs leading-relaxed break-words">
-                                ${escapeHtml(m.message)}
+                            <div class="text-[10px] text-slate-500 mb-0.5 px-1">คุณ • ${escapeHtml(m.timestamp)}</div>
+                            <div class="bg-[#8ce96b] text-slate-900 px-3.5 py-2 rounded-2xl rounded-tr-sm max-w-[82%] shadow-sm text-xs leading-relaxed break-words">
+                                ${imgBlock}
+                                ${textBlock}
                             </div>
                         </div>
                     `;
                 } else {
                     return `
                         <div class="flex flex-col items-start">
-                            <div class="text-[11px] font-semibold text-slate-600 mb-0.5 px-1">
-                                ${escapeHtml(m.senderName)} ${roleTag} <span class="font-normal text-[10px] text-slate-400">• ${escapeHtml(m.timestamp)}</span>
+                            <div class="text-[11px] font-semibold text-slate-700 mb-0.5 px-1">
+                                ${escapeHtml(m.senderName)} ${roleTag} <span class="font-normal text-[10px] text-slate-500">• ${escapeHtml(m.timestamp)}</span>
                             </div>
-                            <div class="bg-white border border-slate-200 text-slate-800 px-3.5 py-2 rounded-2xl rounded-tl-sm max-w-[82%] shadow-sm text-xs leading-relaxed break-words">
-                                ${escapeHtml(m.message)}
+                            <div class="bg-white border border-slate-200/80 text-slate-800 px-3.5 py-2 rounded-2xl rounded-tl-sm max-w-[82%] shadow-sm text-xs leading-relaxed break-words">
+                                ${imgBlock}
+                                ${textBlock}
                             </div>
                         </div>
                     `;
@@ -819,6 +865,71 @@ function syncViewportForChat() {
             }).join('');
 
             container.scrollTop = container.scrollHeight;
+        }
+
+        async function handleChatImageUpload(event, targetOrderId) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            event.target.value = '';
+
+            const isGeneral = targetOrderId === 'GENERAL';
+            const containerId = isGeneral ? 'teamChatMessagesContainer' : 'orderChatMessagesContainer';
+
+            try {
+                showAlert('กำลังส่งรูปภาพเข้าแชต...');
+                const compressedBase64 = await compressImageToDataUrl(file);
+
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'uploadImage',
+                        fileNamePrefix: 'chat_' + targetOrderId,
+                        imageBase64: compressedBase64
+                    })
+                });
+
+                const result = await response.json();
+                if (!result || result.status !== 'success' || !result.viewUrl) {
+                    throw new Error(result?.message || 'อัปโหลดรูปไม่สำเร็จ');
+                }
+
+                await postChatPayload(targetOrderId, '', result.viewUrl, containerId);
+            } catch (err) {
+                alert('ส่งรูปภาพในแชตไม่สำเร็จ: ' + err.message);
+            }
+        }
+
+        async function postChatPayload(targetOrderId, text, imageUrl, containerId) {
+            const isGeneral = targetOrderId === 'GENERAL';
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const localTs = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+            const newMsg = {
+                id: 'msg-' + Date.now(),
+                orderId: targetOrderId,
+                timestamp: localTs,
+                senderId: currentUser ? currentUser.userId : '',
+                senderName: currentUser ? currentUser.name : 'พนักงาน',
+                senderRole: currentUser ? currentUser.role : '',
+                message: text,
+                imageUrl: imageUrl || ''
+            };
+
+            globalChats.push(newMsg);
+            previousChatCount = globalChats.length;
+            renderChatMessages(targetOrderId, containerId);
+            if (!isGeneral) renderApp();
+
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'sendChat',
+                    ...newMsg
+                })
+            });
         }
 
         async function sendChatMessage(event, targetOrderId) {
@@ -832,38 +943,11 @@ function syncViewportForChat() {
             const text = inputEl.value.trim();
             if (!text) return;
 
-            const now = new Date();
-            const pad = n => String(n).padStart(2, '0');
-            const localTs = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-
-            const newMsg = {
-                id: 'msg-' + Date.now(),
-                orderId: targetOrderId,
-                timestamp: localTs,
-                senderId: currentUser ? currentUser.userId : '',
-                senderName: currentUser ? currentUser.name : 'พนักงาน',
-                senderRole: currentUser ? currentUser.role : '',
-                message: text
-            };
-
-            // แสดงข้อความทันทีแบบ Optimistic UI
-            globalChats.push(newMsg);
-            previousChatCount = globalChats.length;
             inputEl.value = '';
-            renderChatMessages(targetOrderId, containerId);
-            if (!isGeneral) renderApp();
-
             if (sendBtn) sendBtn.disabled = true;
 
             try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'sendChat',
-                        ...newMsg
-                    })
-                });
+                await postChatPayload(targetOrderId, text, '', containerId);
             } catch (err) {
                 console.error('Send chat error:', err);
             } finally {
@@ -1646,10 +1730,20 @@ function syncViewportForChat() {
                             <i class="fa-solid fa-rotate-right"></i>
                         </button>
                     </div>
-                    <div id="orderChatMessagesContainer" class="p-3.5 h-52 overflow-y-auto space-y-2.5 bg-slate-100/70"></div>
+                    <div id="orderChatMessagesContainer" class="p-3.5 h-56 overflow-y-auto overscroll-contain space-y-2.5 bg-[#e5edf5]"></div>
+                    <div class="px-3 py-1.5 bg-slate-50 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        <button type="button" onclick="fillQuickChat('orderChatInput', 'เช็กสต็อกอะไหล่ให้หน่อยครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full transition">เช็กสต็อก</button>
+                        <button type="button" onclick="fillQuickChat('orderChatInput', 'มีของพร้อมส่งครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full transition">มีของพร้อมส่ง</button>
+                        <button type="button" onclick="fillQuickChat('orderChatInput', 'ทำใบเสนอราคา QT แล้วครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full transition">ทำ QT แล้ว</button>
+                        <button type="button" onclick="fillQuickChat('orderChatInput', 'ออก SO เรียบร้อยครับ')" class="whitespace-nowrap text-[11px] bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded-full transition">ออก SO แล้ว</button>
+                    </div>
                     <form onsubmit="sendChatMessage(event, '${order.id}')" class="p-2.5 bg-white border-t border-slate-200 flex items-center space-x-2">
-                        <input type="text" id="orderChatInput" placeholder="พิมพ์ข้อความอัปเดตงานออร์เดอร์นี้..." autocomplete="off" class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <button type="submit" id="orderChatSendBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition shadow-sm flex items-center space-x-1">
+                        <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 w-9 h-9 rounded-xl flex items-center justify-center transition shrink-0" title="ส่งรูปภาพในแชต">
+                            <i class="fa-solid fa-image text-sm text-slate-600"></i>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleChatImageUpload(event, '${order.id}')">
+                        </label>
+                        <input type="text" id="orderChatInput" onfocus="handleChatInputFocus('orderChatMessagesContainer')" placeholder="พิมพ์ข้อความอัปเดตงานออร์เดอร์นี้..." autocomplete="off" class="flex-grow min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="submit" id="orderChatSendBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition shadow-sm flex items-center space-x-1 shrink-0">
                             <span>ส่ง</span>
                             <i class="fa-solid fa-paper-plane"></i>
                         </button>
