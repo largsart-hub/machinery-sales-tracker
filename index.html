@@ -35,7 +35,7 @@
                     <label class="block text-xs font-semibold text-slate-600 mb-1">รหัสผ่าน (Password)</label>
                     <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                
+
                 <div class="flex items-center justify-between text-xs">
                     <label class="flex items-center space-x-2 cursor-pointer text-slate-600">
                         <input type="checkbox" id="rememberMe" checked class="rounded border-slate-300 text-amber-500 focus:ring-amber-500">
@@ -44,7 +44,7 @@
                 </div>
 
                 <div id="loginError" class="hidden text-rose-600 text-xs text-center font-medium bg-rose-50 p-2.5 rounded-lg border border-rose-100"></div>
-                
+
                 <button type="submit" id="loginBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 text-sm flex items-center justify-center space-x-2">
                     <span>เข้าสู่ระบบ</span>
                     <i class="fa-solid fa-arrow-right-to-bracket"></i>
@@ -70,11 +70,11 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-3">
-                    <button onclick="logout()" class="bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5" title="ออกจากระบบ">
+                    <button type="button" onclick="logout()" class="bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5" title="ออกจากระบบ">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <span class="hidden sm:inline">ออกจากระบบ</span>
                     </button>
-                    <button onclick="openModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition shadow flex items-center space-x-2">
+                    <button type="button" onclick="openModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition shadow flex items-center space-x-2">
                         <i class="fa-solid fa-plus"></i>
                         <span class="hidden sm:inline">เพิ่มออร์เดอร์ใหม่</span>
                     </button>
@@ -88,7 +88,7 @@
                     <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
                     <span id="alertMessage" class="text-sm font-medium">บันทึกข้อมูลเรียบร้อยแล้ว</span>
                 </div>
-                <button onclick="closeAlert()" class="text-emerald-500 hover:text-emerald-700"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeAlert()" class="text-emerald-500 hover:text-emerald-700"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -129,7 +129,7 @@
                         <span class="whitespace-nowrap"><i class="fa-regular fa-calendar mr-1"></i> วันที่:</span>
                         <input type="date" id="dateFilter" onchange="filterData()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-                    <button onclick="loadData(true)" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-sm transition flex items-center space-x-1.5 shadow-sm">
+                    <button type="button" onclick="loadData(true)" class="bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-sm transition flex items-center space-x-1.5 shadow-sm">
                         <i class="fa-solid fa-rotate-right"></i>
                         <span class="hidden sm:inline">รีเฟรช</span>
                     </button>
@@ -182,11 +182,11 @@
     </div>
 
     <!-- Modal: View Details -->
-    <div id="viewModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div id="viewModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
                 <h3 class="font-bold text-lg flex items-center space-x-2"><i class="fa-solid fa-eye text-amber-500"></i><span>รายละเอียดออร์เดอร์</span></h3>
-                <button onclick="closeViewModal()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button type="button" onclick="closeViewModal()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div id="viewModalContent" class="p-6 overflow-y-auto space-y-6 flex-grow text-sm"></div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
@@ -204,22 +204,22 @@
                         <i class="fa-solid fa-circle-check mr-1.5"></i>คอนเฟิร์ม
                     </button>
                 </div>
-                <button onclick="closeViewModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition text-xs">ปิด</button>
+                <button type="button" onclick="closeViewModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition text-xs">ปิด</button>
             </div>
         </div>
     </div>
 
     <!-- Modal: Add / Edit Order -->
-    <div id="saleModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div id="saleModal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
                 <h3 id="modalTitle" class="font-bold text-lg flex items-center space-x-2"><i class="fa-solid fa-file-circle-plus text-amber-500"></i><span>เพิ่มออร์เดอร์ใหม่</span></h3>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="p-6 overflow-y-auto space-y-6 flex-grow">
                 <form id="saleForm" onsubmit="saveSaleOrder(event)">
                     <input type="hidden" id="editOrderId" value="">
-                    
+
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่และเวลาทำรายการ</label>
@@ -281,12 +281,18 @@
                         </div>
                     </div>
 
-                    <!-- ส่วนแนบรูปภาพ / เปิดกล้องถ่ายภาพ -->
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                        <label class="block text-xs font-semibold text-slate-700 flex items-center space-x-1.5">
-                            <i class="fa-solid fa-camera text-amber-500"></i>
-                            <span>รูปภาพประกอบออร์เดอร์ / สลิป (กดเปิดกล้องถ่าย หรือเลือกอัลบั้ม)</span>
-                        </label>
+                    <!-- ส่วนแนบรูปภาพ / เปิดกล้องถ่ายภาพ (อัปโหลดตรงเข้า Google Drive ทันที) -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 mt-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="block text-xs font-semibold text-slate-700 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-camera text-amber-500"></i>
+                                <span>รูปภาพชิ้นส่วนอะไหล่ / สลิป (อัปโหลดเข้า Google Drive ทันที สูงสุด 4 รูป)</span>
+                            </label>
+                            <span id="imageUploadStatus" class="hidden text-xs font-semibold text-blue-600 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <span>กำลังอัปโหลดขึ้น Google Drive...</span>
+                            </span>
+                        </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="triggerDirectCamera()" class="cursor-pointer bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center space-x-2 shadow-sm">
                                 <i class="fa-solid fa-camera-retro"></i>
@@ -303,12 +309,12 @@
                         <div id="imagePreviewContainer" class="flex flex-wrap gap-3 pt-2"></div>
                     </div>
 
-                    <div class="flex justify-between items-center pt-2">
+                    <div class="flex justify-between items-center pt-4">
                         <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2"><i class="fa-solid fa-list-check text-amber-500"></i><span>รายการสินค้าในออร์เดอร์นี้</span></h4>
                         <button type="button" onclick="addItemRow()" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center space-x-1.5 shadow-sm"><i class="fa-solid fa-plus"></i><span>เพิ่มรายการสินค้า</span></button>
                     </div>
 
-                    <div id="modalItemsContainer" class="space-y-3"></div>
+                    <div id="modalItemsContainer" class="space-y-3 mt-3"></div>
                     <div class="mt-4">
                         <button type="button" onclick="addItemRow()" class="w-full py-3 border-2 border-dashed border-slate-300 hover:border-slate-900 text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 rounded-xl font-medium text-sm transition flex items-center justify-center">
                             <i class="fa-solid fa-plus-circle mr-2 text-base text-amber-500"></i>เพิ่มรายการสินค้าอีก
@@ -316,7 +322,7 @@
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-end space-x-3">
                         <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition">ยกเลิก</button>
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold transition shadow">บันทึกออร์เดอร์</button>
+                        <button type="submit" id="saveOrderBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold transition shadow">บันทึกออร์เดอร์</button>
                     </div>
                 </form>
             </div>
@@ -324,7 +330,7 @@
     </div>
 
     <!-- Modal: WebCam Live View -->
-    <div id="webcamModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="webcamModal" class="fixed inset-0 bg-slate-950/90 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-center">
             <h3 class="font-bold text-lg text-slate-900">ถ่ายภาพด้วยกล้อง</h3>
             <div class="relative rounded-2xl overflow-hidden bg-black aspect-video flex items-center justify-center">
@@ -339,7 +345,7 @@
     <canvas id="webcamCanvas" class="hidden"></canvas>
 
     <!-- Modal: Delete Confirmation -->
-    <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
             <div class="w-16 h-16 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto text-2xl">
                 <i class="fa-solid fa-triangle-exclamation"></i>
@@ -349,33 +355,48 @@
                 <p class="text-xs text-slate-500 mt-1">คุณแน่ใจหรือไม่ว่าต้องการลบออร์เดอร์นี้ทั้งหมด?</p>
             </div>
             <div class="flex space-x-3 pt-2">
-                <button onclick="closeDeleteModal()" class="w-1/2 py-3 rounded-2xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition">ยกเลิก</button>
-                <button id="confirmDeleteBtn" class="w-1/2 py-3 rounded-2xl bg-rose-600 text-white font-medium hover:bg-rose-700 transition shadow-lg shadow-rose-600/30">ลบออร์เดอร์</button>
+                <button type="button" onclick="closeDeleteModal()" class="w-1/2 py-3 rounded-2xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition">ยกเลิก</button>
+                <button type="button" id="confirmDeleteBtn" class="w-1/2 py-3 rounded-2xl bg-rose-600 text-white font-medium hover:bg-rose-700 transition shadow-lg shadow-rose-600/30">ลบออร์เดอร์</button>
             </div>
         </div>
     </div>
 
     <!-- Modal: Image Lightbox -->
-    <div id="imageModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden" onclick="closeImageModal()">
+    <div id="imageModal" class="fixed inset-0 bg-slate-950/90 z-50 flex items-center justify-center p-4 hidden" onclick="closeImageModal()">
         <div class="relative max-w-5xl max-h-[90vh] flex items-center justify-center w-full h-full" onclick="event.stopPropagation()">
-            <img id="modalLargeImage" src="" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-slate-700 bg-slate-900">
-            <button onclick="closeImageModal()" class="absolute top-2 right-2 sm:-top-4 sm:-right-4 bg-rose-600 hover:bg-rose-700 text-white rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold shadow-lg transition z-20">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <button id="prevImageBtn" onclick="prevImage(event)" class="absolute left-2 sm:-left-6 top-1/2 -translate-y-1/2 bg-slate-800/80 hover:bg-slate-700 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl shadow-lg transition z-20 border border-slate-600">
+            <img id="modalLargeImage" src="" class="max-w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl border border-slate-700 bg-slate-900">
+
+            <!-- แถบเครื่องมือด้านบนขวา: เปิดใน Drive / ดาวน์โหลด / ปิด -->
+            <div class="absolute top-2 right-2 sm:-top-3 sm:-right-2 flex items-center space-x-2 z-20">
+                <a id="openInDriveBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-slate-800/95 hover:bg-blue-600 text-white border border-slate-600 px-3.5 py-2 rounded-full text-xs font-semibold shadow-lg transition flex items-center space-x-1.5" title="เปิดดูรูปเต็มใน Google Drive">
+                    <i class="fa-brands fa-google-drive text-amber-400"></i>
+                    <span>เปิดใน Drive</span>
+                </a>
+                <a id="downloadDriveImgBtn" href="#" target="_blank" rel="noopener noreferrer" download class="hidden bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-full text-xs font-semibold shadow-lg transition flex items-center space-x-1.5" title="ดาวน์โหลดรูปภาพนี้">
+                    <i class="fa-solid fa-download"></i>
+                    <span>ดาวน์โหลด</span>
+                </a>
+                <button type="button" onclick="closeImageModal()" class="bg-rose-600 hover:bg-rose-700 text-white rounded-full w-9 h-9 flex items-center justify-center text-base font-bold shadow-lg transition" title="ปิด">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <button type="button" id="prevImageBtn" onclick="prevImage(event)" class="absolute left-2 sm:-left-6 top-1/2 -translate-y-1/2 bg-slate-800/90 hover:bg-slate-700 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl shadow-lg transition z-20 border border-slate-600">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
-            <button id="nextImageBtn" onclick="nextImage(event)" class="absolute right-2 sm:-right-6 top-1/2 -translate-y-1/2 bg-slate-800/80 hover:bg-slate-700 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl shadow-lg transition z-20 border border-slate-600">
+            <button type="button" id="nextImageBtn" onclick="nextImage(event)" class="absolute right-2 sm:-right-6 top-1/2 -translate-y-1/2 bg-slate-800/90 hover:bg-slate-700 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl shadow-lg transition z-20 border border-slate-600">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
-            <div id="imageCounterBadge" class="absolute bottom-2 bg-slate-900/80 border border-slate-700 text-slate-200 px-4 py-1.5 rounded-full text-xs font-mono tracking-wider shadow-md">
+            <div id="imageCounterBadge" class="absolute bottom-2 bg-slate-900/90 border border-slate-700 text-slate-200 px-4 py-1.5 rounded-full text-xs font-mono tracking-wider shadow-md">
                 1 / 1
             </div>
         </div>
     </div>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxykmkAub8NRAMZ4OX169mbSQO-R-jCjYuLwuvqCiQtYbZsEd4wpvYuATLQegglMcgpmg/exec"; 
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_XfE85IptoTTBzNUUe1TWFj8AzD-KSzcCJdXXXouCw10owocAaZ9t99Xtd3dttDahGA/exec";
+        const AUTO_REFRESH_INTERVAL = 10 * 60 * 1000;
+
         let ordersData = [];
         let globalCustomers = [];
         let globalUsers = [];
@@ -383,10 +404,12 @@
         let currentViewOrderId = null;
         let deleteTargetId = null;
         let previousOrderCount = -1;
-        let currentOrderImages = [];
+        let lastOrdersSnapshot = "";
+        let currentOrderImages = []; // เก็บ URL ลิงก์จาก Google Drive
+        let uploadingImageCount = 0;
 
         let activeGalleryImages = [];
-        let currentImageIndex = 0;    
+        let currentImageIndex = 0;
         let webcamStream = null;
 
         let isFetching = false;
@@ -413,7 +436,7 @@
                 } else {
                     startAutoRefresh();
                 }
-            }, 20000);
+            }, AUTO_REFRESH_INTERVAL);
         }
 
         function checkLoginSession() {
@@ -454,17 +477,17 @@
                     }
 
                     currentUser = matchedUser;
-                    
+
                     if (remember) {
                         localStorage.setItem('machinery_current_user', JSON.stringify(currentUser));
                     } else {
                         sessionStorage.setItem('machinery_current_user', JSON.stringify(currentUser));
                     }
-                    
+
                     document.getElementById('loginScreen').classList.add('hidden');
                     document.getElementById('mainApp').classList.remove('hidden');
                     document.getElementById('currentUserName').innerText = `${currentUser.name} (${currentUser.role})`;
-                    
+
                     loadData(true);
                     startAutoRefresh();
                 })
@@ -525,13 +548,17 @@
                         previousOrderCount = orders.length;
                         ordersData = orders;
                     }
-                    
-                    renderApp();
-                    populateCustomerDropdowns(); 
+
+                    const newSnapshot = JSON.stringify(ordersData);
+                    if (isManual || newSnapshot !== lastOrdersSnapshot) {
+                        lastOrdersSnapshot = newSnapshot;
+                        renderApp();
+                        populateCustomerDropdowns();
+                    }
                     if (isManual) showAlert('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
                 })
-                .catch(error => { 
-                    if (isManual) showAlert('ไม่สามารถเชื่อมต่อ Google Sheets ได้'); 
+                .catch(error => {
+                    if (isManual) showAlert('ไม่สามารถเชื่อมต่อ Google Sheets ได้');
                 })
                 .finally(() => {
                     isFetching = false;
@@ -544,20 +571,20 @@
             const codeDatalist = document.getElementById('customerCodeListOptions');
             const lineGroupDatalist = document.getElementById('lineGroupListOptions');
             if (!nameDatalist || !codeDatalist) return;
-            
+
             nameDatalist.innerHTML = '';
             codeDatalist.innerHTML = '';
             if (lineGroupDatalist) lineGroupDatalist.innerHTML = '';
 
             globalCustomers.forEach(cust => {
                 const nameOpt = document.createElement('option');
-                nameOpt.value = cust.name; 
-                nameOpt.setAttribute('data-code', cust.code); 
+                nameOpt.value = cust.name;
+                nameOpt.setAttribute('data-code', cust.code);
                 nameDatalist.appendChild(nameOpt);
 
                 const codeOpt = document.createElement('option');
-                codeOpt.value = cust.code; 
-                codeOpt.setAttribute('data-name', cust.name); 
+                codeOpt.value = cust.code;
+                codeOpt.setAttribute('data-name', cust.name);
                 codeDatalist.appendChild(codeOpt);
 
                 if (cust.lineGroup && lineGroupDatalist) {
@@ -611,6 +638,27 @@
             }
         }
 
+        // ================= ระบบจัดการรูปภาพ & อัปโหลดตรงเข้า Google Drive =================
+        function setUploadingState(isUploading) {
+            const statusEl = document.getElementById('imageUploadStatus');
+            const saveBtn = document.getElementById('saveOrderBtn');
+            if (isUploading) {
+                statusEl?.classList.remove('hidden');
+                if (saveBtn) {
+                    saveBtn.disabled = true;
+                    saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    saveBtn.innerText = 'กำลังอัปโหลดรูป...';
+                }
+            } else {
+                statusEl?.classList.add('hidden');
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    saveBtn.innerText = 'บันทึกออร์เดอร์';
+                }
+            }
+        }
+
         function triggerDirectCamera() {
             const cameraInput = document.getElementById('orderCameraInput');
             const isIOSorMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
@@ -646,84 +694,150 @@
             document.getElementById('webcamModal').classList.add('hidden');
         }
 
-        function captureWebcamImage() {
+        async function captureWebcamImage() {
             const video = document.getElementById('webcamVideo');
             const canvas = document.getElementById('webcamCanvas');
             canvas.width = video.videoWidth || 1280;
             canvas.height = video.videoHeight || 720;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const base64Img = canvas.toDataURL('image/jpeg', 0.7);
+            const rawDataUrl = canvas.toDataURL('image/jpeg', 0.85);
             canvas.width = 0;
             canvas.height = 0;
-            processAndStoreImageFile(base64Img);
             closeWebcamModal();
+            await compressAndUploadToDriveAsync(rawDataUrl);
         }
 
-        function handleImageUpload(event) {
+        async function handleImageUpload(event) {
             const files = event.target.files;
             if (!files || files.length === 0) return;
-            const maxFiles = Math.min(files.length, 3);
+            const remainingSlots = Math.max(0, 4 - currentOrderImages.length);
+            if (remainingSlots === 0) {
+                alert('แนบรูปภาพได้สูงสุด 4 รูปต่อออร์เดอร์');
+                event.target.value = '';
+                return;
+            }
+            const maxFiles = Math.min(files.length, remainingSlots);
             for (let i = 0; i < maxFiles; i++) {
-                processAndStoreImageFile(files[i]);
+                await compressAndUploadToDriveAsync(files[i]);
             }
             event.target.value = '';
         }
 
-        function processAndStoreImageFile(fileOrDataUrl) {
-            const img = new Image();
-            const isFile = fileOrDataUrl instanceof File;
-            const objectUrl = isFile ? URL.createObjectURL(fileOrDataUrl) : fileOrDataUrl;
+        function compressImageToDataUrl(fileOrDataUrl) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                const isFile = fileOrDataUrl instanceof File;
+                const objectUrl = isFile ? URL.createObjectURL(fileOrDataUrl) : fileOrDataUrl;
 
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const MAX_WIDTH = 720, MAX_HEIGHT = 720;
-                let width = img.width, height = img.height;
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    // ความละเอียด 1280px เพื่อให้อ่านป้ายเนมเพลท / ดูรายละเอียดชิ้นส่วนอะไหล่ได้ชัดเจน
+                    const MAX_WIDTH = 1280, MAX_HEIGHT = 1280;
+                    let width = img.width, height = img.height;
 
-                if (width > height) {
-                    if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                    if (width > height) {
+                        if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                    } else {
+                        if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                    }
+
+                    canvas.width = Math.max(1, Math.round(width));
+                    canvas.height = Math.max(1, Math.round(height));
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.78);
+                    canvas.width = 0;
+                    canvas.height = 0;
+                    if (isFile) URL.revokeObjectURL(objectUrl);
+
+                    resolve(compressedBase64);
+                };
+
+                img.onerror = function() {
+                    if (isFile) URL.revokeObjectURL(objectUrl);
+                    reject(new Error('ไม่สามารถอ่านไฟล์รูปภาพได้'));
+                };
+
+                img.src = objectUrl;
+            });
+        }
+
+        async function compressAndUploadToDriveAsync(fileOrDataUrl) {
+            uploadingImageCount++;
+            setUploadingState(true);
+            try {
+                const compressedBase64 = await compressImageToDataUrl(fileOrDataUrl);
+                const custCode = document.getElementById('orderCustomerCode')?.value.trim() || 'part';
+
+                // ส่งรูปขึ้น Google Drive ทันที และรอรับลิงก์กลับมา (ไม่ใช้ no-cors เพื่ออ่าน JSON response)
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'uploadImage',
+                        fileNamePrefix: custCode,
+                        imageBase64: compressedBase64
+                    })
+                });
+
+                const result = await response.json();
+                if (result && result.status === 'success' && result.viewUrl) {
+                    currentOrderImages.push(result.viewUrl);
+                    renderImagePreviews();
                 } else {
-                    if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; }
+                    throw new Error(result?.message || 'อัปโหลดรูปไม่สำเร็จ');
                 }
+            } catch (err) {
+                alert('อัปโหลดรูปเข้า Google Drive ไม่สำเร็จ: ' + err.message);
+            } finally {
+                uploadingImageCount--;
+                if (uploadingImageCount <= 0) {
+                    uploadingImageCount = 0;
+                    setUploadingState(false);
+                }
+            }
+        }
 
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-
-                const compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
-                currentOrderImages.push(compressedBase64);
-
-                canvas.width = 0;
-                canvas.height = 0;
-                if (isFile) URL.revokeObjectURL(objectUrl);
-
-                renderImagePreviews();
-            };
-
-            img.onerror = function() {
-                if (isFile) URL.revokeObjectURL(objectUrl);
-            };
-
-            img.src = objectUrl;
+        function extractDriveFileId(url) {
+            if (!url || typeof url !== 'string') return null;
+            const idParamMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idParamMatch) return idParamMatch[1];
+            const pathMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (pathMatch) return pathMatch[1];
+            return null;
         }
 
         function renderImagePreviews() {
             const container = document.getElementById('imagePreviewContainer');
             if (!container) return;
             container.innerHTML = '';
-            const imagesJson = JSON.stringify(currentOrderImages).replace(/"/g, '"');
             currentOrderImages.forEach((imgSrc, index) => {
                 const wrapper = document.createElement('div');
-                wrapper.className = 'relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white cursor-pointer';
+                wrapper.className = 'relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white cursor-pointer group';
                 wrapper.innerHTML = `
-                    <img src="${imgSrc}" class="w-full h-full object-cover" onclick='openImageModal(${index}, ${imagesJson})'>
-                    <button type="button" onclick="removeOrderImage(${index})" class="absolute top-1 right-1 bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] hover:bg-rose-700 transition shadow">
+                    <img src="${imgSrc}" class="w-full h-full object-cover" onclick="event.stopPropagation(); openPreviewImage(${index})">
+                    <span class="absolute bottom-1 left-1 bg-slate-900/80 text-white text-[9px] px-1.5 py-0.5 rounded flex items-center">
+                        <i class="fa-brands fa-google-drive text-amber-400 mr-0.5"></i> Drive
+                    </span>
+                    <button type="button" onclick="event.stopPropagation(); removeOrderImage(${index})" class="absolute top-1 right-1 bg-rose-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] hover:bg-rose-700 transition shadow">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 `;
                 container.appendChild(wrapper);
             });
+        }
+
+        function openPreviewImage(index) {
+            openImageModal(index, currentOrderImages);
+        }
+
+        function openSavedOrderImage(orderId, index) {
+            const order = ordersData.find(o => o.id === orderId);
+            if (order && Array.isArray(order.images)) {
+                openImageModal(index, order.images);
+            }
         }
 
         function removeOrderImage(index) {
@@ -746,8 +860,30 @@
 
         function updateLightboxView() {
             if (activeGalleryImages.length === 0) return;
-            document.getElementById('modalLargeImage').src = activeGalleryImages[currentImageIndex];
+            const currentUrl = activeGalleryImages[currentImageIndex];
+            document.getElementById('modalLargeImage').src = currentUrl;
             document.getElementById('imageCounterBadge').innerText = `${currentImageIndex + 1} / ${activeGalleryImages.length}`;
+
+            // ตั้งค่าลิงก์เปิดใน Google Drive และลิงก์ดาวน์โหลดไฟล์ต้นฉบับ
+            const driveBtn = document.getElementById('openInDriveBtn');
+            const downloadBtn = document.getElementById('downloadDriveImgBtn');
+            const fileId = extractDriveFileId(currentUrl);
+
+            if (fileId) {
+                driveBtn.href = `https://drive.google.com/file/d/${fileId}/view`;
+                downloadBtn.href = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                driveBtn.classList.remove('hidden');
+                downloadBtn.classList.remove('hidden');
+            } else if (currentUrl.startsWith('http')) {
+                driveBtn.href = currentUrl;
+                downloadBtn.href = currentUrl;
+                driveBtn.classList.remove('hidden');
+                downloadBtn.classList.remove('hidden');
+            } else {
+                driveBtn.classList.add('hidden');
+                downloadBtn.classList.add('hidden');
+            }
+
             const prevBtn = document.getElementById('prevImageBtn');
             const nextBtn = document.getElementById('nextImageBtn');
             if (activeGalleryImages.length <= 1) {
@@ -844,6 +980,7 @@
             order.assignee = currentUser ? currentUser.name : 'พนักงาน';
             if (order.status === 'ยังไม่ได้ดำเนินการ') { order.status = 'กำลังดำเนินการ'; }
             fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) }).catch(err => {});
+            lastOrdersSnapshot = JSON.stringify(ordersData);
             renderApp();
             showAlert(`คุณได้รับดูแลออร์เดอร์ของ ${order.customer} เรียบร้อยแล้ว`);
             editOrder(id);
@@ -906,7 +1043,7 @@
                                        (order.qt && order.qt.toLowerCase().includes(searchKeyword)) ||
                                        (order.po && order.po.toLowerCase().includes(searchKeyword)) ||
                                        (order.so && order.so.toLowerCase().includes(searchKeyword));
-                const matchItem = order.items && order.items.some(item => 
+                const matchItem = order.items && order.items.some(item =>
                     String(item.productName || '').toLowerCase().includes(searchKeyword) ||
                     String(item.machineModel || '').toLowerCase().includes(searchKeyword) ||
                     String(item.productCode || '').toLowerCase().includes(searchKeyword)
@@ -918,7 +1055,7 @@
             updateKPIs(filtered);
             renderDesktopTable(filtered);
             renderMobileCards(filtered);
-            
+
             let totalItemRows = 0;
             filtered.forEach(o => { if(o.items) totalItemRows += o.items.length; });
             document.getElementById('recordCountBadge').innerText = `${filtered.length} ออร์เดอร์ (${totalItemRows} รายการ)`;
@@ -952,8 +1089,8 @@
                 if (order.status === 'สำเร็จ') statusBadgeClass = 'bg-emerald-100 text-emerald-800';
                 if (order.status === 'ยกเลิก') statusBadgeClass = 'bg-slate-300 text-slate-800 line-through';
 
-                let claimBtnHtml = (order.status === 'ยังไม่ได้ดำเนินการ') ? 
-                    `<button onclick="claimOrder('${order.id}')" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 hover:bg-amber-600 transition font-bold shadow-sm text-xs flex items-center space-x-1" title="กดเพื่อรับงานนี้"><i class="fa-solid fa-hand-holding-hand"></i><span>รับงาน</span></button>` : 
+                let claimBtnHtml = (order.status === 'ยังไม่ได้ดำเนินการ') ?
+                    `<button type="button" onclick="claimOrder('${order.id}')" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 hover:bg-amber-600 transition font-bold shadow-sm text-xs flex items-center space-x-1" title="กดเพื่อรับงานนี้"><i class="fa-solid fa-hand-holding-hand"></i><span>รับงาน</span></button>` :
                     '';
 
                 const headerTr = document.createElement('tr');
@@ -977,9 +1114,9 @@
                                 <span class="bg-white px-2 py-1 rounded border border-slate-200 font-mono">QT: ${order.qt || '-'}</span>
                                 <span class="px-2.5 py-1 rounded-full ${statusBadgeClass}">${order.status}</span>
                                 <div class="flex space-x-1 pl-2 border-l border-slate-300">
-                                    <button onclick="viewOrderDetails('${order.id}')" class="px-2.5 py-1 rounded bg-white text-emerald-600 hover:bg-emerald-50 transition border border-slate-200 shadow-sm" title="ดูรายละเอียด"><i class="fa-solid fa-eye text-xs"></i></button>
-                                    <button onclick="editOrder('${order.id}')" class="px-2.5 py-1 rounded bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition border border-slate-200 shadow-sm" title="แก้ไข"><i class="fa-solid fa-pen text-xs"></i></button>
-                                    <button onclick="promptDeleteOrder('${order.id}')" class="px-2.5 py-1 rounded bg-white text-rose-600 hover:bg-rose-50 transition border border-slate-200 shadow-sm" title="ลบ"><i class="fa-solid fa-trash text-xs"></i></button>
+                                    <button type="button" onclick="viewOrderDetails('${order.id}')" class="px-2.5 py-1 rounded bg-white text-emerald-600 hover:bg-emerald-50 transition border border-slate-200 shadow-sm" title="ดูรายละเอียด"><i class="fa-solid fa-eye text-xs"></i></button>
+                                    <button type="button" onclick="editOrder('${order.id}')" class="px-2.5 py-1 rounded bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition border border-slate-200 shadow-sm" title="แก้ไข"><i class="fa-solid fa-pen text-xs"></i></button>
+                                    <button type="button" onclick="promptDeleteOrder('${order.id}')" class="px-2.5 py-1 rounded bg-white text-rose-600 hover:bg-rose-50 transition border border-slate-200 shadow-sm" title="ลบ"><i class="fa-solid fa-trash text-xs"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -1044,15 +1181,15 @@
                 else if (order.status === 'ยังไม่ได้ดำเนินการ') { cardBorderClass = "border-rose-500 bg-rose-50/20"; statusBadgeClass = 'bg-rose-100 text-rose-800'; }
                 else if (order.status === 'ยกเลิก') { cardBorderClass = "border-slate-400 bg-slate-100"; statusBadgeClass = 'bg-slate-300 text-slate-800'; }
 
-                let claimBtnMobileHtml = (order.status === 'ยังไม่ได้ดำเนินการ') ? 
-                    `<button onclick="claimOrder('${order.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold hover:bg-amber-600 transition flex items-center space-x-1 text-xs shadow-sm"><i class="fa-solid fa-hand-holding-hand"></i><span>รับงาน</span></button>` : 
+                let claimBtnMobileHtml = (order.status === 'ยังไม่ได้ดำเนินการ') ?
+                    `<button type="button" onclick="claimOrder('${order.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold hover:bg-amber-600 transition flex items-center space-x-1 text-xs shadow-sm"><i class="fa-solid fa-hand-holding-hand"></i><span>รับงาน</span></button>` :
                     '';
 
                 const card = document.createElement('div');
                 card.className = `bg-white border-l-4 ${cardBorderClass} rounded-2xl p-4 shadow-sm space-y-3 cursor-pointer hover:shadow-md transition`;
                 card.onclick = (e) => { if (e.target.closest('button')) return; viewOrderDetails(order.id); };
 
-                let itemsHtml = (!order.items || order.items.length === 0) ? 
+                let itemsHtml = (!order.items || order.items.length === 0) ?
                     `<div class="text-xs text-slate-400 italic bg-slate-50 p-2 rounded-xl">ยังไม่มีรายการสินค้า</div>` :
                     order.items.map((item) => {
                         const calc = calculateItem(item, order.vatType);
@@ -1095,9 +1232,9 @@
                     <div class="flex justify-between items-center pt-1">
                         <div>${claimBtnMobileHtml}</div>
                         <div class="flex space-x-2">
-                            <button onclick="viewOrderDetails('${order.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-medium hover:bg-emerald-100 transition flex items-center space-x-1 text-xs"><i class="fa-solid fa-eye text-[10px]"></i> <span>ดู</span></button>
-                            <button onclick="editOrder('${order.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition flex items-center space-x-1 text-xs"><i class="fa-solid fa-pen text-[10px]"></i> <span>แก้ไข</span></button>
-                            <button onclick="promptDeleteOrder('${order.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-rose-600 font-medium hover:bg-rose-50 transition flex items-center space-x-1 text-xs"><i class="fa-solid fa-trash text-[10px]"></i> <span>ลบ</span></button>
+                            <button type="button" onclick="viewOrderDetails('${order.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-medium hover:bg-emerald-100 transition flex items-center space-x-1 text-xs"><i class="fa-solid fa-eye text-[10px]"></i> <span>ดู</span></button>
+                            <button type="button" onclick="editOrder('${order.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-blue-50 hover:text-blue-600 transition flex items-center space-x-1 text-xs"><i class="fa-solid fa-pen text-[10px]"></i> <span>แก้ไข</span></button>
+                            <button type="button" onclick="promptDeleteOrder('${order.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-rose-600 font-medium hover:bg-rose-50 transition flex items-center space-x-1 text-xs"><i class="fa-solid fa-trash text-[10px]"></i> <span>ลบ</span></button>
                         </div>
                     </div>
                 `;
@@ -1106,12 +1243,12 @@
         }
 
         function viewOrderDetails(id) {
-            currentViewOrderId = id; 
+            currentViewOrderId = id;
             const order = ordersData.find(o => o.id === id);
             if (!order) return;
 
             let totalSales = 0;
-            let itemsHtml = (!order.items || order.items.length === 0) ? 
+            let itemsHtml = (!order.items || order.items.length === 0) ?
                 `<div class="text-slate-400 italic text-center py-4 bg-slate-50 rounded-xl">ยังไม่มีการเพิ่มรายการสินค้าในออร์เดอร์นี้</div>` :
                 order.items.map((item) => {
                     const calc = calculateItem(item, order.vatType);
@@ -1136,15 +1273,15 @@
 
             let imagesHtml = '';
             if (order.images && order.images.length > 0) {
-                const imagesJson = JSON.stringify(order.images).replace(/"/g, '"');
                 let imgList = order.images.map((img, idx) => `
-                    <div onclick='openImageModal(${idx}, ${imagesJson})' class="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 cursor-pointer hover:opacity-80 transition shadow-sm bg-white">
-                        <img src="${img}" class="w-full h-full object-cover">
+                    <div onclick="openSavedOrderImage('${order.id}', ${idx})" class="relative w-24 h-24 rounded-xl overflow-hidden border border-slate-200 cursor-pointer hover:opacity-85 transition shadow-sm bg-white">
+                        <img src="${img}" loading="lazy" class="w-full h-full object-cover">
+                        <span class="absolute bottom-1 right-1 bg-slate-900/75 text-white text-[9px] px-1.5 py-0.5 rounded">ขยาย / โหลด</span>
                     </div>
                 `).join('');
                 imagesHtml = `
                     <div class="space-y-2 pt-2">
-                        <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-1.5"><i class="fa-solid fa-image text-amber-500"></i><span>รูปภาพแนบ (${order.images.length} รูป)</span></h4>
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-1.5"><i class="fa-solid fa-image text-amber-500"></i><span>รูปภาพแนบ (${order.images.length} รูป) — คลิกเพื่อขยายหรือดาวน์โหลด</span></h4>
                         <div class="flex flex-wrap gap-2">${imgList}</div>
                     </div>
                 `;
@@ -1211,10 +1348,10 @@
                 body: JSON.stringify(order)
             }).then(() => {}).catch(err => {});
 
+            lastOrdersSnapshot = JSON.stringify(ordersData);
             renderApp();
             closeViewModal();
             showAlert(`ออร์เดอร์ของ ${order.customer} ถูก "ยืนยันออเดอร์" แล้ว`);
-            setTimeout(() => loadData(false), 1500);
         }
 
         function filterData() { renderApp(); }
@@ -1225,11 +1362,11 @@
                 document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-file-circle-plus text-amber-500"></i><span>เพิ่มออร์เดอร์ใหม่</span>';
                 document.getElementById('saleForm').reset();
                 document.getElementById('editOrderId').value = '';
-                
+
                 const now = new Date();
                 now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
                 document.getElementById('orderDate').value = now.toISOString().slice(0,16);
-                
+
                 document.getElementById('orderAssignee').value = '';
                 document.getElementById('orderSalesPerson').value = currentUser ? currentUser.name : '';
                 document.getElementById('orderStatus').value = 'ยังไม่ได้ดำเนินการ';
@@ -1285,28 +1422,32 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">รหัสสินค้า (Part Number)</label>
-                        <input type="text" class="row-product-code w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="เช่น R00-0030C-01-02" value="${itemData && itemData.productCode ? itemData.productCode : ''}">
+                        <input type="text" class="row-product-code w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="เช่น R00-0030C-01-02" value="${itemData ? itemData.productCode : ''}">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">หมายเหตุบรรทัดนี้</label>
-                        <input type="text" class="row-note w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="เช่น ทริสสิน" value="${itemData && itemData.note ? itemData.note : ''}">
+                        <input type="text" class="row-note w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="เช่น ทริสสิน" value="${itemData ? itemData.note : ''}">
                     </div>
                 </div>
             `;
             container.appendChild(rowDiv);
         }
 
-        function removeRow(rowId) { 
+        function removeRow(rowId) {
             const rows = document.querySelectorAll('.item-row');
             if (rows.length <= 1) {
                 alert('ต้องมีสินค้าอย่างน้อย 1 รายการในออร์เดอร์');
                 return;
             }
-            document.getElementById(rowId)?.remove(); 
+            document.getElementById(rowId)?.remove();
         }
 
         function saveSaleOrder(event) {
             if (event) event.preventDefault();
+            if (uploadingImageCount > 0) {
+                alert('กรุณารอให้อัปโหลดรูปภาพขึ้น Google Drive เสร็จก่อนบันทึก');
+                return;
+            }
             try {
                 const editId = document.getElementById('editOrderId').value;
                 const rowElements = document.querySelectorAll('.item-row');
@@ -1353,7 +1494,7 @@
                     status: statusVal,
                     vatType: document.getElementById('orderVatType').value,
                     items: items,
-                    images: currentOrderImages
+                    images: [...currentOrderImages] // ส่งเฉพาะลิงก์ Google Drive ที่อัปโหลดไว้แล้ว
                 };
 
                 fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newOrder) }).catch(error => {});
@@ -1367,9 +1508,11 @@
                     showAlert('บันทึกออร์เดอร์ใหม่เรียบร้อยแล้ว');
                 }
 
+                currentOrderImages = [];
+                renderImagePreviews();
+                lastOrdersSnapshot = JSON.stringify(ordersData);
                 renderApp();
                 closeModal();
-                setTimeout(() => loadData(false), 1500);
             } catch (err) {
                 alert('เกิดข้อผิดพลาดในการบันทึกข้อมูล: ' + err.message);
                 closeModal();
@@ -1382,7 +1525,7 @@
             openModal(true);
             document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i><span>แก้ไขออร์เดอร์</span>';
             document.getElementById('editOrderId').value = order.id;
-            
+
             let formattedDate = order.date ? order.date.replace(' ', 'T') : '';
             if (!formattedDate || formattedDate.includes('undefined')) {
                 const now = new Date();
@@ -1404,7 +1547,7 @@
             document.getElementById('orderStatus').value = order.status || 'ยังไม่ได้ดำเนินการ';
             document.getElementById('orderVatType').value = order.vatType || 'exclude';
 
-            currentOrderImages = order.images || [];
+            currentOrderImages = Array.isArray(order.images) ? [...order.images] : [];
             renderImagePreviews();
 
             const container = document.getElementById('modalItemsContainer');
@@ -1432,6 +1575,7 @@
                 const targetId = deleteTargetId;
                 fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: "delete", id: targetId }) }).catch(err => {});
                 ordersData = ordersData.filter(o => o.id !== targetId);
+                lastOrdersSnapshot = JSON.stringify(ordersData);
                 renderApp();
                 showAlert('ลบออร์เดอร์เรียบร้อยแล้ว');
             }
